@@ -130,6 +130,7 @@ header img {
   border: 3px solid var(--primary-color);
   box-shadow: 0 0 20px rgba(0,0,0,0.2);
   transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.27);
+  transform-style: preserve-3d;
   position: relative;
   z-index: 2;
 }
@@ -177,6 +178,7 @@ section {
   padding: 25px;
   border-radius: 10px;
   border-left: 4px solid var(--primary-color);
+  transform-style: preserve-3d;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
@@ -196,6 +198,7 @@ h2 {
   background: var(--card-bg);
   padding: 30px;
   border-radius: 10px;
+  transform-style: preserve-3d;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
@@ -241,13 +244,26 @@ h2 {
   background: var(--card-bg);
   padding: 20px;
   border-radius: 10px;
-  transition: transform 0.3s, box-shadow 0.3s;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease, box-shadow 0.3s;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .project-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+}
+
+.youtube-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.youtube-link:hover {
+  text-decoration: underline;
 }
 
 /* SOCIAL ICONS */
@@ -283,11 +299,12 @@ footer {
   background: var(--card-bg);
   padding: 40px;
   border-radius: 15px;
+  transform-style: preserve-3d;
   text-align: center;
   max-width: 600px;
   margin: 0 auto;
   border-top: 4px solid var(--primary-color);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
 }
 
 .contact-info p {
