@@ -27,23 +27,29 @@ const observer = new IntersectionObserver((entries) => {
 const hiddenElements = document.querySelectorAll('.hidden');
 hiddenElements.forEach((el) => observer.observe(el));
 
-// --- 3. JS HOVER EFFECT (Tilt & React) ---
-const cards = document.querySelectorAll('.project-card, .skill-card, .about-card');
+// --- 3. 3D TILT EFFECT ---
+const cards = document.querySelectorAll('.project-card, .skill-card, .about-card, .contact-card-styled');
 
 cards.forEach(card => {
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = e.clientX - rect.left; // x position within the element
+    const y = e.clientY - rect.top;  // y position within the element
     
-    // Dynamic border/glow effect based on mouse position
-    card.style.border = `1px solid rgba(255, 107, 107, 0.5)`;
-    card.style.transform = `scale(1.02) translate(${x/50}px, ${y/50}px)`;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    // Calculate rotation (max 15 degrees)
+    const rotateX = ((y - centerY) / centerY) * -15;
+    const rotateY = ((x - centerX) / centerX) * 15;
+
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+    card.style.boxShadow = `${-rotateY}px ${rotateX}px 30px rgba(0,0,0,0.3)`;
   });
 
   card.addEventListener('mouseleave', () => {
-    card.style.border = 'none';
-    card.style.transform = 'scale(1) translate(0px, 0px)';
+    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+    card.style.boxShadow = 'none';
   });
 });
 
